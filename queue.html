@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Queue | SmartCare</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="queue">
+<div class="page-head"><h1>Live Queue Status</h1><p>Smart priority-based token queue · auto-refreshes</p></div>
+<section><div class="container"><div class="toolbar"><label>Department</label><select id="qDept"></select><label>Date</label><input type="date" id="qDate"></div>
+<div class="token-board"><div class="token-box now"><p>NOW SERVING</p><div class="t" id="curTok">--</div></div>
+<div class="token-box"><p>NEXT TOKEN</p><div class="t" id="nextTok">--</div></div>
+<div class="token-box"><p>EST. WAITING TIME</p><div class="t" id="waitTime">0 min</div><p class="muted" id="waitCount"></p></div></div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Token</th><th>Patient</th><th>Priority</th><th>Slot</th><th>Status</th><th>Est. Wait</th></tr></thead><tbody id="qBody"></tbody></table></div>
+<p class="muted" style="margin-top:10px">Queue order: Critical → Serious → Elderly/Pregnant → Follow-up → Normal, then by booking time. Avg. consultation: 15 min.</p>
+</div></section>
+<script src="js/app.js"></script><script src="js/pages.js"></script></body></html>

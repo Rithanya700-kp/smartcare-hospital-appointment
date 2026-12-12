@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | SmartCare</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="register">
+<div class="page-head"><h1>Patient Registration</h1><p>Create your SmartCare account</p></div>
+<section><div class="container form-wrap"><div class="card"><div id="alert" class="alert"></div>
+<form id="regForm" novalidate>
+<div class="field"><label>Full Name</label><input name="name"><span class="error" data-err="name"></span></div>
+<div class="form-row"><div class="field"><label>Email</label><input name="email" type="email"><span class="error" data-err="email"></span></div>
+<div class="field"><label>Mobile Number</label><input name="phone" maxlength="10"><span class="error" data-err="phone"></span></div></div>
+<div class="form-row"><div class="field"><label>Age</label><input name="age" type="number"><span class="error" data-err="age"></span></div>
+<div class="field"><label>Gender</label><select name="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select><span class="error" data-err="gender"></span></div></div>
+<div class="form-row"><div class="field"><label>Password</label><input name="password" type="password"><span class="error" data-err="password"></span></div>
+<div class="field"><label>Confirm Password</label><input name="confirm" type="password"><span class="error" data-err="confirm"></span></div></div>
+<button class="btn" style="width:100%">Register</button><p class="muted" style="text-align:center;margin-top:12px">Already registered? <a href="login.html">Login here</a></p>
+</form></div></div></section>
+<script src="js/app.js"></script><script src="js/pages.js"></script></body></html>

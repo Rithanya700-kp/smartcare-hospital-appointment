@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | SmartCare</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="login">
+<div class="page-head"><h1>Login</h1><p>Access your patient or admin account</p></div>
+<section><div class="container form-wrap"><div class="card">
+<div class="tabs"><div class="tab active" data-role="patient">Patient Login</div><div class="tab" data-role="admin">Admin Login</div></div>
+<div id="alert" class="alert"></div>
+<p id="adminHint" class="muted" style="display:none;margin-bottom:10px">Demo admin: <b>admin@smartcare.com</b> / <b>admin123</b></p>
+<form id="loginForm" novalidate>
+<div class="field"><label>Email</label><input name="email" type="email"><span class="error" data-err="email"></span></div>
+<div class="field"><label>Password</label><input name="password" type="password"><span class="error" data-err="password"></span></div>
+<button class="btn" style="width:100%">Login</button><p class="muted" style="text-align:center;margin-top:12px">New patient? <a href="register.html">Register now</a></p>
+</form></div></div></section>
+<script src="js/app.js"></script><script src="js/pages.js"></script></body></html>

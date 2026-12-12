@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | SmartCare</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="admin">
+<div class="page-head"><h1>Admin Dashboard</h1><p>Manage doctors, patients, appointments and queue</p></div>
+<section><div class="container"><div class="stats" id="stats"></div>
+<div class="tabs"><div class="tab active" data-panel="pApt">Appointments</div><div class="tab" data-panel="pQueue">Queue Control</div><div class="tab" data-panel="pDoc">Doctors</div><div class="tab" data-panel="pPat">Patients</div><div class="tab" data-panel="pMsg">Messages</div></div>
+<div class="panel active" id="pApt"><div class="toolbar"><input id="aSearch" placeholder="Search name / ID / token"><select id="aDept"></select><select id="aStatus"><option value="">All Status</option><option>Confirmed</option><option>In Consultation</option><option>Completed</option><option>Cancelled</option></select><input type="date" id="aDate"></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Token</th><th>Patient</th><th>Doctor</th><th>Date/Time</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody id="aBody"></tbody></table></div></div>
+<div class="panel" id="pQueue"><div class="toolbar"><select id="qaDept"></select><input type="date" id="qaDate"><button class="btn success" id="callNext">▶ Call Next Token</button></div>
+<div class="token-board"><div class="token-box now"><p>NOW SERVING</p><div class="t" id="qaCur">--</div></div><div class="token-box"><p>NEXT</p><div class="t" id="qaNext">--</div></div><div class="token-box"><p>TOTAL WAIT</p><div class="t" id="qaWait">0</div></div></div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Token</th><th>Patient</th><th>Priority</th><th>Status</th><th>Est. Wait</th></tr></thead><tbody id="qaBody"></tbody></table></div></div>
+<div class="panel" id="pDoc"><div class="toolbar"><button class="btn" id="addDoc">+ Add Doctor</button></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Specialization</th><th>Availability</th><th>Status</th><th>Actions</th></tr></thead><tbody id="dBody"></tbody></table></div></div>
+<div class="panel" id="pPat"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Age/Gender</th><th>Appointments</th><th></th></tr></thead><tbody id="pBody"></tbody></table></div></div>
+<div class="panel" id="pMsg"><div class="table-wrap"><table><thead><tr><th>Date</th><th>From</th><th>Subject</th><th>Message</th></tr></thead><tbody id="mBody"></tbody></table></div></div>
+<br><button class="btn sm gray" id="resetData">Reset all demo data</button>
+</div></section>
+<div class="modal" id="docModal"><div class="card"><h3 id="docTitle">Add Doctor</h3><br>
+<form id="docForm" novalidate><input type="hidden" name="id">
+<div class="field"><label>Name</label><input name="name"><span class="error" data-err="name"></span></div>
+<div class="form-row"><div class="field"><label>Department</label><select name="dept"></select></div><div class="field"><label>Experience (years)</label><input name="exp" type="number"><span class="error" data-err="exp"></span></div></div>
+<div class="field"><label>Specialization</label><input name="spec"><span class="error" data-err="spec"></span></div>
+<div class="form-row"><div class="field"><label>Days</label><input name="days" placeholder="Mon - Fri"><span class="error" data-err="days"></span></div><div class="field"><label>Timing</label><input name="time" placeholder="09:00 AM - 01:00 PM"><span class="error" data-err="time"></span></div></div>
+<button class="btn">Save</button> <button type="button" class="btn gray" id="closeModal">Cancel</button></form></div></div>
+<script src="js/app.js"></script><script src="js/pages.js"></script></body></html>
