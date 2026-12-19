@@ -126,16 +126,16 @@ Computer Science Engineering Student
 ![Homepage](screenshots/homepage.png)
 
 ### 🏥 Departments
-![Departments](screenshots/departments.png)
+![Departments](screenshots/Departments.png)
 
 ### 👨‍⚕️ Doctors
-![Doctors](screenshots/doctors.png)
+![Doctors](screenshots/Doctors.png)
 
 ### 📅 Appointment Booking
-![Appointment](screenshots/appointment.png)
+![Appointment](screenshots/Appointment.png)
 
 ### 👤 Patient Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/Dashboard.png)
 
 ### 🎫 Live Queue
-![Live Queue](screenshots/live-queue.png)
+![Live Queue](screenshots/LiveQueue.png)
