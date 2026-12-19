@@ -31,7 +31,6 @@ The project aims to improve accessibility, reduce manual appointment management 
 - 👨‍⚕️ Department-wise doctor information
 - 📝 Patient registration
 - 📅 Appointment booking
-- 👤 Patient dashboard
 - 🎫 Live queue management interface
 - 🔐 Login interface
 - ⚙️ Admin panel
