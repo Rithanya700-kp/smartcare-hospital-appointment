@@ -90,8 +90,24 @@ You can also use the VS Code Live Server extension.
 ## 📸 Screenshots
 
 Screenshots of the application will be added here.
+### 🏠 Homepage
+![Homepage](screenshots/homepage.png)
 
-\<!-- Add your screenshots in this section -->
+### 🏥 Departments
+![Departments](screenshots/Departments.png)
+
+### 👨‍⚕️ Doctors
+![Doctors](screenshots/Doctors.png)
+
+### 📅 Appointment Booking
+![Appointment](screenshots/Appointment.png)
+
+### 👤 Admin Panel
+![Admin Panel](screenshots/AdminPanel.png)
+
+### 🎫 Live Queue
+![Live Queue](screenshots/LiveQueue.png)
+
 
 ## 🔮 Future Enhancements
 
@@ -122,20 +138,3 @@ Computer Science Engineering Student
 
 \<p align="center">   Made with ❤️ by Rithanya K P \</p>
 
-### 🏠 Homepage
-![Homepage](screenshots/homepage.png)
-
-### 🏥 Departments
-![Departments](screenshots/Departments.png)
-
-### 👨‍⚕️ Doctors
-![Doctors](screenshots/Doctors.png)
-
-### 📅 Appointment Booking
-![Appointment](screenshots/Appointment.png)
-
-### 👤 Patient Dashboard
-![Dashboard](screenshots/Dashboard.png)
-
-### 🎫 Live Queue
-![Live Queue](screenshots/LiveQueue.png)
