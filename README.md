@@ -122,3 +122,20 @@ Computer Science Engineering Student
 
 \<p align="center">   Made with ❤️ by Rithanya K P \</p>
 
+### 🏠 Homepage
+![Homepage](screenshots/homepage.png)
+
+### 🏥 Departments
+![Departments](screenshots/departments.png)
+
+### 👨‍⚕️ Doctors
+![Doctors](screenshots/doctors.png)
+
+### 📅 Appointment Booking
+![Appointment](screenshots/appointment.png)
+
+### 👤 Patient Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 🎫 Live Queue
+![Live Queue](screenshots/live-queue.png)
