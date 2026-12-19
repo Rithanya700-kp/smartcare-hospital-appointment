@@ -1,21 +1,21 @@
 # 🏥 SmartCare – Smart Hospital Appointment Scheduler
 
-<p align="center">
-  <b>A smarter way to manage hospital appointments and patient services.</b>
-</p>
+\<p align="center">
+&#x20; \<b>A smarter way to manage hospital appointments and patient services.\</b>
+\</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" />
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" />
+&#x20; \<img src="[https://img.shields.io/badge/Status-Active-success?style=for-the-badge](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)" />
+\</p>
 
 ---
 
 ## 🌐 Live Demo
 
-🔗 **Website:** https://smartcare-hospital-appointment.vercel.app/
+🔗 **Website:** [https://smartcare-hospital-appointment.vercel.app/](https://smartcare-hospital-appointment.vercel.app/)
 
 ## 📌 About the Project
 
@@ -31,6 +31,7 @@ The project aims to improve accessibility, reduce manual appointment management 
 - 👨‍⚕️ Department-wise doctor information
 - 📝 Patient registration
 - 📅 Appointment booking
+- 👤 Patient dashboard
 - 🎫 Live queue management interface
 - 🔐 Login interface
 - ⚙️ Admin panel
@@ -40,13 +41,13 @@ The project aims to improve accessibility, reduce manual appointment management 
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling and responsive design |
-| JavaScript | Functionality and interactions |
-| LocalStorage | Browser-side data storage |
-| Vercel | Website deployment |
+| Technology   | Purpose                        |
+| ------------ | ------------------------------ |
+| HTML5        | Website structure              |
+| CSS3         | Styling and responsive design  |
+| JavaScript   | Functionality and interactions |
+| LocalStorage | Browser-side data storage      |
+| Vercel       | Website deployment             |
 
 ## 📂 Project Structure
 
@@ -90,7 +91,7 @@ You can also use the VS Code Live Server extension.
 
 Screenshots of the application will be added here.
 
-<!-- Add your screenshots in this section -->
+\<!-- Add your screenshots in this section -->
 
 ## 🔮 Future Enhancements
 
@@ -117,10 +118,8 @@ Computer Science Engineering Student
 
 ---
 
-<p align="center">
-  ⭐ If you find this project interesting, consider giving it a star!
-</p>
+\<p align="center">   ⭐ If you find this project interesting, consider giving it a star! \</p>
 
-<p align="center">
-  Made with ❤️ by Rithanya K P
-</p>
+\<p align="center">   Made with ❤️ by Rithanya K P \</p>
+
+
