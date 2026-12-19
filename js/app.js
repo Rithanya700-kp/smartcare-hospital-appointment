@@ -1,16 +1,16 @@
 /* SmartCare - shared logic (LocalStorage based) */
 const DEPARTMENTS=[
-{id:"GEN",name:"General Medicine",icon:"🩺",desc:"Diagnosis and treatment of common illnesses, fevers and infections."},
-{id:"CAR",name:"Cardiology",icon:"❤️",desc:"Heart care, ECG, blood pressure and cardiac treatment."},
-{id:"ORT",name:"Orthopaedics",icon:"🦴",desc:"Bones, joints, fractures, spine and sports injuries."},
-{id:"PED",name:"Paediatrics",icon:"🧸",desc:"Complete healthcare for infants, children and teens."},
-{id:"OPH",name:"Ophthalmology",icon:"👁️",desc:"Eye examinations, vision care and eye surgery."},
-{id:"DEN",name:"Dentistry",icon:"🦷",desc:"Dental check-ups, fillings, root canals and oral care."},
-{id:"ENT",name:"ENT",icon:"👂",desc:"Ear, nose and throat examinations and surgery."},
-{id:"NEP",name:"Nephrology",icon:"🫘",desc:"Kidney care, dialysis and renal disorders."},
-{id:"IMR",name:"Immunology & Rheumatology",icon:"🧬",desc:"Arthritis, autoimmune and joint inflammation disorders."},
-{id:"NSU",name:"Neurosurgery",icon:"🧠",desc:"Surgery of the brain, spine and nerves."},
-{id:"ANS",name:"Anaesthesiology",icon:"💉",desc:"Anaesthesia, pain management and critical care."}];
+{id:"GEN",name:"General Medicine",icon:"🩺",desc:"Diagnosis and treatment of common illnesses, fevers and infections.",specialty:"General Physician",doctorNames:["Dr. Ravi B.N.","Dr. Shiva Kumar K.M.","Dr. Shashikantha","Dr. Rajashekar H.K.","Dr. Ramesha S.S."]},
+{id:"GYN",name:"Gynaecology",icon:"🌷",desc:"Women’s health, reproductive care and related consultations.",specialty:"Gynaecologist",doctorNames:["Dr. Mahendra G.","Dr. Ravindra S. Pukale","Dr. Mamatha K.","Dr. Ramesh Babu","Dr. Nirmala Doraiswamy C.K."]},
+{id:"ORT",name:"Orthopaedics",icon:"🦴",desc:"Bones, joints, fractures, spine and sports injuries.",specialty:"Orthopaedic Specialist",doctorNames:["Dr. Mahesh D.V.","Dr. Harish K.","Dr. Bellad S.H.","Dr. Vishwanath C.","Dr. Shankara K."]},
+{id:"PED",name:"Paediatrics",icon:"🧸",desc:"Complete healthcare for infants, children and teens.",specialty:"Paediatrician",doctorNames:["Dr. Mahendrappa K.B.","Dr. C. Anitha","Dr. Sunil Kumar P.","Dr. Prasanna Kumar D.G.","Dr. Madhava Kamath K."]},
+{id:"DER",name:"Dermatology",icon:"🧴",desc:"Medical care for skin, hair and nail conditions.",specialty:"Dermatologist",doctorNames:["Dr. Yogesh D.","Dr. Shradha Gurudev","Dr. Rahul H.V."]},
+{id:"ENT",name:"ENT",icon:"👂",desc:"Ear, nose and throat examinations and care.",specialty:"ENT Specialist",doctorNames:["Dr. Ravi K.S.","Dr. Nitha","Dr. Sushma Nayak","Dr. Pragathi B.S."]},
+{id:"CAR",name:"Cardiology",icon:"❤️",desc:"Heart care, ECG, blood pressure and cardiac treatment.",specialty:"Cardiologist",doctorNames:[]},
+{id:"NEU",name:"Neurology",icon:"🧠",desc:"Medical care for the brain, spine and nervous system.",specialty:"Neurologist",doctorNames:[]},
+{id:"OPH",name:"Ophthalmology",icon:"👁️",desc:"Eye examinations, vision care and eye surgery.",specialty:"Ophthalmologist",doctorNames:[]},
+{id:"DEN",name:"Dentistry",icon:"🦷",desc:"Dental check-ups, fillings, root canals and oral care.",specialty:"Dental Surgeon",doctorNames:[]},
+{id:"NEP",name:"Nephrology",icon:"🫘",desc:"Kidney care, dialysis and renal disorders.",specialty:"Nephrologist",doctorNames:[]}];
 const HOSPITAL={name:"Adichunchanagiri Hospital & Research Centre",address:"B.G. Nagara, NH-75, Near Bellur Cross, Nagamangala Taluk, Mandya District, Karnataka – 571448, India",phone:"1800 425 7505",altPhone:"08234 200 575",email:"ahrc@acu.edu.in",opd:"Monday–Sunday, 9:00 AM–5:00 PM",website:"https://bgsahrc.com/"};
 const PRIORITIES=["Critical","Serious","Elderly/Pregnant","Follow-up","Normal"];
 const SLOTS=["09:00 AM","09:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","02:00 PM","02:30 PM","03:00 PM","03:30 PM","04:00 PM","04:30 PM","05:00 PM"];
@@ -19,19 +19,24 @@ const ADMIN={email:"admin@smartcare.com",password:"admin123"};
 
 const DB={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 function seed(){
- if(!DB.get("sc_doctors")||DB.get("sc_doc_ver")!==2){
-  const n=[["Dr. Inbanathan","GEN","General Physician"],["Dr. Shivakumar K M","GEN","General Physician"],["Dr. Anand L","GEN","General Physician"],
-  ["Dr. Yathish B E","CAR","Cardiologist"],["Dr. Deepthi Mangesh","CAR","Cardiologist"],["Dr. Mahesh D V","ORT","Orthopaedic Surgeon"],
-  ["Dr. K B Mahendrappa","PED","Paediatrician"],["Dr. Niharika Krishna","OPH","Ophthalmologist"],["Dr. Prasanna H R","DEN","Dental Surgeon"],
-  ["Dr. Ravi K S","ENT","ENT Surgeon"],["Dr. Chetan C S","NEP","Nephrologist"],["Dr. Anil Kumar B T","NEP","Nephrologist"],
-  ["Dr. Sangeetha K N","IMR","Immunologist & Rheumatologist"],["Dr. Arjun Dev","NSU","Neurosurgeon"],["Dr. Guruprasad B","NSU","Neurosurgeon"],
-  ["Dr. Chethanananda T N","ANS","Anaesthesiologist"]];
-  DB.set("sc_doctors",n.map((d,i)=>({id:"DOC"+(101+i),name:d[0],dept:d[1],spec:d[2],exp:"",days:"Mon - Sun",time:"09:00 AM - 05:00 PM",available:true,sample:true})));
-  DB.set("sc_doc_ver",2);
+ const version=3;
+ const current=DB.get("sc_doctors",[]);
+ if(!Array.isArray(current)||current.length===0||DB.get("sc_doc_ver")!==version){
+  const curated=DEPARTMENTS.flatMap(d=>d.doctorNames.map((name,i)=>({id:`SC${d.id}${String(i+1).padStart(2,"0")}`,name,dept:d.id,spec:d.specialty,exp:"",days:"Mon - Sun",time:"09:00 AM - 05:00 PM",available:true,verifiedName:true})));
+  const preserved=Array.isArray(current)?current.filter(d=>!d.sample&&d.id&&!curated.some(c=>c.name.toLocaleLowerCase()===String(d.name||"").trim().toLocaleLowerCase()&&c.dept===d.dept)):[];
+  DB.set("sc_doctors",dedupeDoctors(curated.concat(preserved)));
+  DB.set("sc_doc_ver",version);
+ }else{
+  const unique=dedupeDoctors(current);
+  if(unique.length!==current.length)DB.set("sc_doctors",unique);
  }
- if(!DB.get("sc_users"))DB.set("sc_users",[]);
- if(!DB.get("sc_appointments"))DB.set("sc_appointments",[]);
- if(!DB.get("sc_messages"))DB.set("sc_messages",[]);
+ if(!Array.isArray(DB.get("sc_users")))DB.set("sc_users",[]);
+ if(!Array.isArray(DB.get("sc_appointments")))DB.set("sc_appointments",[]);
+ if(!Array.isArray(DB.get("sc_messages")))DB.set("sc_messages",[]);
+}
+function dedupeDoctors(list){
+ const seen=new Set();
+ return list.filter(d=>{if(!d||!d.name||!d.dept)return false;const key=String(d.dept).toUpperCase()+"|"+String(d.name).trim().toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true});
 }
 seed();
 const deptName=id=>(DEPARTMENTS.find(d=>d.id===id)||{}).name||id;
